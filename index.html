@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập Hệ thống - STU</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="auth-wrapper" class="main-content">
+        
+        <div class="logo-box">
+            <img src="image/Logo_STU.png" alt="STU Logo" class="logo">
+        </div>
+
+        <div id="role-selection" class="screen active">
+            <h1 class="title-italic">Bạn là?</h1>
+            
+            <div class="roles-grid">
+                <div class="role-item">
+                    <div class="icon-wrapper">
+                        <img src="image/teacher.jpg" alt="Giảng viên" class="role-icon">
+                    </div>
+                    <button class="btn-role" onclick="navigateToLogin('Giảng viên')">Giảng viên</button>
+                </div>
+
+                <div class="role-item">
+                    <div class="icon-wrapper">
+                        <img src="image/student.jpg" alt="Sinh viên" class="role-icon">
+                    </div>
+                    <button class="btn-role" onclick="navigateToLogin('Sinh viên')">Sinh viên</button>
+                </div>
+
+                <div class="role-item">
+                    <div class="icon-wrapper">
+                        <img src="image/admin.jpg" alt="Admin" class="role-icon">
+                    </div>
+                    <button class="btn-role" onclick="navigateToLogin('Admin')">Admin</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="login-section" class="screen">
+            <button class="btn-back" onclick="backToRoles()">← Quay lại chọn vai trò</button>
+            
+            <div class="login-box-container">
+                <h2 class="login-title">Đăng nhập</h2>
+                <p id="role-subtitle" class="login-subtitle">Dành cho sinh viên</p>
+
+                <form id="authForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label id="input-label" for="username">Mã số sinh viên</label>
+                        <input type="text" id="username" placeholder="Nhập mã số..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Mật khẩu</label>
+                        <input type="password" id="password" placeholder="Nhập mật khẩu" required>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="remember">
+                            Ghi nhớ đăng nhập
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Đăng nhập</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="dashboard-wrapper">
+        
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>STU Portal</h2>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item"><span class="icon">🏠</span> Trang chủ</a>
+                <a href="#" class="menu-item"><span class="icon">📝</span> Nhập điểm</a>
+                <a href="#" class="menu-item"><span class="icon">📚</span> Đăng ký môn học</a>
+                <a href="#" class="menu-item"><span class="icon">👤</span> Quản lý hồ sơ</a>
+                
+                <a href="#" class="menu-item" id="menu-sinhvien" onclick="switchTab('sinhvien')">
+                    <span class="icon">🔍</span> Tra cứu thông tin
+                </a>
+                <a href="#" class="menu-item" id="menu-monhoc" onclick="switchTab('monhoc')">
+                    <span class="icon">📖</span> Quản lý môn học
+                </a>
+                
+                <a href="#" class="menu-item"><span class="icon">📊</span> Xuất báo cáo</a>
+                <a href="#" class="menu-item logout-item" onclick="handleLogout()"><span class="icon">🚪</span> Đăng xuất</a>
+            </nav>
+        </aside>
+
+        <main class="main-panel">
+            
+            <header class="main-header">
+                <div class="breadcrumbs" id="breadcrumbs">
+                    STU Portal / Sinh viên / Tra cứu thông tin
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <input type="text" id="global-search" placeholder="Tìm kiếm..." oninput="handleGlobalSearch()">
+                    </div>
+                    <div class="header-icons">
+                        <span class="noti-icon">🔔</span>
+                        <div class="user-profile">
+                            <span class="avatar">👤</span>
+                            <span id="display-user-role" class="username">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section id="section-sinhvien" class="content-section">
+                <div class="section-card">
+                    <div class="card-header">
+                        <div>
+                            <h1 class="page-title">Tra cứu thông tin sinh viên</h1>
+                            <p class="summary-text" id="count-sinhvien">Kết quả tìm kiếm: 4 sinh viên</p>
+                        </div>
+                        <div class="filter-box">
+                            <select id="filter-khoa" onchange="filterByKhoa()">
+                                <option value="all">Tất cả Khoa</option>
+                                <option value="CNTT">CNTT</option>
+                                <option value="CNTP">CNTP</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã số sinh viên</th>
+                                    <th>Họ và tên</th>
+                                    <th>Ngày sinh</th>
+                                    <th>Khoa</th>
+                                    <th>Tình trạng</th>
+                                    <th style="text-align: center;">Chi tiết</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-sinhvien"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination">
+                        <a href="#">&lt; Previous</a>
+                        <a href="#" class="active">1</a>
+                        <a href="#">2</a>
+                        <a href="#">Next &gt;</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-monhoc" class="content-section">
+                <div class="section-card">
+                    <div class="card-header">
+                        <div>
+                            <h1 class="page-title">Quản lý danh sách môn học</h1>
+                            <p class="summary-text" id="count-monhoc">Tổng cộng 4 môn học</p>
+                        </div>
+                        <button class="btn-primary" onclick="openAddSubjectModal()">+ Thêm môn học</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã môn học</th>
+                                    <th>Tên môn học</th>
+                                    <th>Số tín chỉ</th>
+                                    <th>Môn tiên quyết</th>
+                                    <th>Số tiết</th>
+                                    <th>Loại môn</th>
+                                    <th style="text-align: center;">Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-monhoc"></tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="pagination">
+                        <a href="#">&lt; Previous</a>
+                        <a href="#" class="active">1</a>
+                        <a href="#">2</a>
+                        <a href="#">3</a>
+                        <a href="#">Next &gt;</a>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
